@@ -22,7 +22,7 @@ def kiem(ten: str, ok: bool, goi_y: str = "") -> bool:
 
 
 def chay(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, *args], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+    return subprocess.run([sys.executable, "-X", "utf8", *args], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
 
 
 def main() -> int:
