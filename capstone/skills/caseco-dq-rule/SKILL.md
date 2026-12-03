@@ -14,7 +14,7 @@ Một quy tắc phải liên kết một chiều chất lượng, CDE và phạm
 3. Tra CDE trong `references/owners.md`. Nếu CDE chưa có trong bảng, ghi `Cần nhóm điền` và dừng việc gán owner; không tự suy đoán.
 4. Owner phải là đúng chức danh trong `owners.md`. Data Engineering, IT và team Data chỉ là custodian/kỹ thuật, không phải owner nghiệp vụ.
 5. Ngưỡng phải là con số, có đơn vị và phạm vi. Không tự quyết ngưỡng; ghi `Đề xuất` và yêu cầu nhóm/nghiệp vụ xác nhận nếu nhóm chưa cung cấp.
-6. Viết một truy vấn SQLite chỉ đọc để đo đúng loại lỗi, không lọc theo mã bản ghi cụ thể.
+6. Viết một truy vấn SQLite chỉ đọc, một câu `SELECT` trả về đúng một số đếm dòng vi phạm để dùng trong `dq_rules.sql`. Nếu cần thời điểm trích, dùng `:ngay_trich`; không lọc theo mã bản ghi hoặc ngày cụ thể của bộ dữ liệu mẫu. Có thể liệt kê dòng nghi vấn riêng sau truy vấn đếm, nhưng không dùng danh sách đó thay cho truy vấn quy tắc.
 
 ## Khi người dùng đưa một quy tắc để chấm
 

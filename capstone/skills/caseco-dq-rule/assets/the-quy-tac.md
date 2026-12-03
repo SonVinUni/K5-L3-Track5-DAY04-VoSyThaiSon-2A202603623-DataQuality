@@ -11,5 +11,5 @@
 | Phục vụ quyết định | <bên dùng và quyết định> |
 
 ```sql
--- trả về tỷ lệ đạt (0–1) hoặc số dòng vi phạm
+-- một SELECT trả về một số đếm dòng vi phạm
 ```
