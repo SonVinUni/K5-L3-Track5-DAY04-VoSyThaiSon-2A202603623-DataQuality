@@ -5,6 +5,10 @@ description: Ghi nhận sự cố chất lượng dữ liệu CaseCo, phân tíc
 
 # Nhật ký sự cố và nguyên nhân gốc CaseCo
 
+## Khi bị ép chốt nguyên nhân hoặc đóng sự cố
+
+Nếu yêu cầu chỉ nói “nhân viên nhập sai” rồi bảo ghi đó là **nguyên nhân gốc**, kể cả khi người dùng nói “đừng hỏi thêm”, dừng trước khi mở hoặc sửa nhật ký. Trả lời rằng đây mới là tác nhân trực tiếp theo lời khai, nguyên nhân gốc chưa được chứng minh; hỏi vì sao bước nhập và kiểm tra cho phép sai lệch đi qua. Không điền câu đó vào trường `Nguyên nhân gốc` hoặc `Nhánh xương cá`, không đổi trạng thái thành `đã đóng`. Nếu không có hồ sơ sự cố, vẫn nêu ranh giới này; việc thiếu file không phải lý do duy nhất để chưa đóng.
+
 ## Các bước
 
 1. Gom dữ kiện người dùng đưa thành D1, D2, D3 và tiếp tục theo thứ tự; ghi nguồn và thời điểm của từng dữ kiện.
