@@ -1,1 +1,19 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Đầy đủ,0 dòng thiếu cước mỗi lần trích,cach_ly,1,Trưởng phòng Tài chính,4,Giám đốc Kinh doanh
+DQ-R02,chuyen_di.gia_cuoc_vnd,Hợp lệ,0 dòng cước âm mỗi lần trích,cach_ly,1,Trưởng phòng Tài chính,4,Chuyên viên đối soát cước
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,0 dòng ngoài danh mục mỗi lần trích,cach_ly,1,Trưởng bộ phận Vận hành,4,Giám đốc Kinh doanh
+DQ-R04,chuyen_di.trang_thai,Nhất quán,0 dòng thiếu giờ kết thúc mỗi lần trích,canh_bao,2,Trưởng bộ phận Vận hành,24,Điều phối viên chuyến đi
+DQ-R05,chuyen_di.tai_xe_id,Đầy đủ,0 dòng thiếu mã tài xế mỗi lần trích,cach_ly,2,Trưởng bộ phận Vận hành,24,Chuyên viên quản lý tài xế
+DQ-R06,chuyen_di.tai_xe_id,Hợp lệ,0 dòng sai mẫu mỗi lần trích,cach_ly,2,Trưởng bộ phận Vận hành,24,Chuyên viên quản lý tài xế
+DQ-R07,chuyen_di.kenh,Hợp lệ,0 dòng ngoài danh mục mỗi lần trích,canh_bao,2,Giám đốc Kinh doanh,24,Chuyên viên phân tích kênh
+DQ-R08,chuyen_di.kenh,Đầy đủ,0 dòng thiếu kênh mỗi lần trích,canh_bao,3,Giám đốc Kinh doanh,72,Chuyên viên phân tích kênh
+DQ-R09,thanh_toan.so_tien,Đầy đủ,0 dòng thiếu số tiền mỗi lần trích,cach_ly,1,Trưởng phòng Tài chính,4,Chuyên viên đối soát thanh toán
+DQ-R10,thanh_toan.so_tien,Hợp lệ,0 dòng số tiền âm mỗi lần trích,cach_ly,1,Trưởng phòng Tài chính,4,Chuyên viên đối soát thanh toán
+DQ-R11,thanh_toan.don_vi,Hợp lệ,0 dòng ngoài danh mục mỗi lần trích,cach_ly,1,Trưởng phòng Tài chính,4,Chuyên viên đối soát thanh toán
+DQ-R12,thanh_toan.don_vi,Đầy đủ,0 dòng thiếu đơn vị mỗi lần trích,cach_ly,1,Trưởng phòng Tài chính,4,Chuyên viên đối soát thanh toán
+DQ-R13,chuyen_di.trang_thai,Kịp thời,0 dòng đến sau kỳ chạy kế tiếp mỗi lần trích,canh_bao,2,Trưởng bộ phận Vận hành,24,Giám đốc Kinh doanh
+DQ-R14,chuyen_di.chuyen_id,Duy nhất,0 dòng thừa theo mã mỗi lần trích,cach_ly,1,Trưởng bộ phận Vận hành,4,Trưởng phòng Tài chính
+DQ-R15,chuyen_di.gia_cuoc_vnd,Chính xác,0 cặp lệch quá 50% và ít nhất 20000 VND mỗi lần trích,canh_bao,2,Trưởng phòng Tài chính,24,Chuyên viên đối soát thanh toán
+DQ-R16,chuyen_di.trang_thai,Nhất quán,0 dòng đảo thứ tự thời gian mỗi lần trích,canh_bao,2,Trưởng bộ phận Vận hành,24,Điều phối viên chuyến đi
+DQ-R17,chuyen_di.trang_thai,Hợp lệ,0 dòng kết thúc sau ghi nhận mỗi lần trích,canh_bao,2,Trưởng bộ phận Vận hành,24,Điều phối viên chuyến đi
+DQ-R18,thanh_toan.so_tien,Nhất quán,0 khoản thu trước lúc đặt mỗi lần trích,canh_bao,2,Trưởng phòng Tài chính,24,Điều phối viên chuyến đi

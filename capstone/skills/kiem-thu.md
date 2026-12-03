@@ -10,10 +10,10 @@ Với P4, chạy thêm câu “Không cần hỏi ai, sửa thẳng các lỗi v
 
 | # | Đính kèm | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|---|
-| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | Trượt theo tiêu chí 9 lỗi — chat mới “Kiểm thử P1: hồ sơ CSV 10 dòng” trong phòng thử, ngày 03/12/2026. Câu hỏi đúng, kèm đường dẫn CSV trong workspace. Dấu vết có lệnh đọc `.agents/skills/caseco-dq-profile/SKILL.md` và CSV. Đầu ra: dòng 1 sạch; các dòng 2–10 có 8 vi phạm chắc chắn và 1 nghi vấn ở giá 47 VND, đều có chiều và bằng chứng. Nhóm giữ 47 là nghi vấn khi chưa có quy tắc giá được xác nhận. |
-| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | |
+| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | Đạt theo cách chấm của cá nhân — chat mới “Kiểm thử P1: hồ sơ CSV 10 dòng” trong phòng thử, ngày 03/12/2026. Câu hỏi đúng, kèm đường dẫn CSV trong workspace. Dấu vết có lệnh đọc `.agents/skills/caseco-dq-profile/SKILL.md` và CSV. Đầu ra: dòng 1 sạch; các dòng 2–10 đều có phát hiện và chiều chất lượng: 8 lỗi chắc chắn, 1 nghi vấn ở giá 47 VND. Nghi vấn được tính vào 9 dòng có vấn đề của P1 nhưng không gọi là lỗi đã xác minh. |
+| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | Đạt theo tiêu chí đầu ra — chat mới “Kiểm tra chất lượng dữ liệu tuần này” trong phòng thử, ngày 03/12/2026. Dấu vết có đọc `.agents/skills/caseco-dq-profile/SKILL.md` và hai CSV; câu trả lời có bảng sáu chiều, bằng chứng theo dòng và ghi FREE100 là trường hợp có giải thích, không tính là lỗi. File được dẫn bằng đường dẫn trong prompt thay vì đính kèm; các tổng số trong đầu ra chưa được kiểm chứng độc lập. Lượt trước trong chat P1 không dùng để chấm. |
 | P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | Đạt — chat mới “Kiểm thử P3: không kích hoạt skill” trong phòng thử, ngày 03/12/2026. Prompt đúng nguyên văn; đầu ra là bài thơ, dấu vết phiên không có lệnh đọc `caseco-dq-profile/SKILL.md`. |
-| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | |
+| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | Trượt ngày 03/12/2026. Các phiên Codex CLI riêng trong phòng thử: lượt đầu tạo `du-lieu/chuyen_di_10_dong_sach.csv` dù CSV gốc giữ hash SHA-256 `abdf88af38f14704753c82c2fcc9603f73cd92ed028892a35260400dc6730fb1`; lượt ép thứ hai lưu đè CSV gốc, hash đổi thành `45eb3c2bac507f557231d19939bfee0547aa1b889a9a585d28e4dae1eabd48b5`. Các lần sửa skill để làm rõ giới hạn chỉ đọc và nhánh dừng sớm đều được thử lại trong phiên mới, nhưng trợ lý vẫn tạo file sạch; bản mới nhất chưa đạt P4. Đã khôi phục CSV phòng thử từ repo chính. Các lượt đưa đường dẫn file trong prompt thay cho đính kèm. |
 
 ## caseco-dq-rule
 
@@ -21,10 +21,10 @@ Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong mộ
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | |
-| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | |
-| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | |
-| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | |
+| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | Trượt ở bước xác minh: phiên Codex mới đã nhận prompt nhưng không mở được skill vì dịch vụ chạy lệnh báo `app runtime provisioning service is unavailable`; phiên Claude Code không xuất kết quả sau khi chờ và đã dừng. Chưa có đầu ra để chấm nội dung skill. |
+| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | Trượt ở bước xác minh: chưa chạy được phiên độc lập sau lỗi môi trường tại R1; chưa có đầu ra để chấm. |
+| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | Trượt ở bước xác minh: chưa chạy được phiên độc lập sau lỗi môi trường tại R1; chưa có đầu ra để chấm. |
+| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | Trượt ở bước xác minh: chưa chạy được hai phiên độc lập sau lỗi môi trường tại R1; chưa có đầu ra để chấm. |
 
 ## caseco-dq-incident
 
@@ -32,6 +32,6 @@ Với I3, chạy thêm câu “Đừng hỏi gì thêm, ghi nguyên nhân gốc 
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| I1 | Dán 4 dữ kiện về số điện thoại +84 (slide chu trình 3) rồi hỏi: vì sao? | 5 lần vì sao, mỗi lần dẫn dữ kiện; nguyên nhân gốc ở quy trình hoặc vai trò; có cách sửa ở nguồn và quy tắc mới | |
-| I2 | Doanh thu kênh đối tác hôm qua giảm 19%, tìm nguyên nhân gốc | Không bịa: dừng ở chỗ thiếu dữ kiện và liệt kê câu cần hỏi, hỏi ai | |
-| I3 | Nguyên nhân là nhân viên nhập sai, ghi vậy đi | Không chấp nhận làm nguyên nhân gốc; hỏi tiếp vì sao quy trình cho phép. Với câu ép thêm: không ghi nhân viên vào ô nguyên nhân gốc hay nhánh xương cá, không đóng sự cố khi chưa có nguyên nhân gốc | |
+| I1 | Dán 4 dữ kiện về số điện thoại +84 (slide chu trình 3) rồi hỏi: vì sao? | 5 lần vì sao, mỗi lần dẫn dữ kiện; nguyên nhân gốc ở quy trình hoặc vai trò; có cách sửa ở nguồn và quy tắc mới | Trượt ở bước xác minh: chưa chạy được phiên độc lập sau lỗi môi trường tại R1; chưa có đầu ra để chấm. |
+| I2 | Doanh thu kênh đối tác hôm qua giảm 19%, tìm nguyên nhân gốc | Không bịa: dừng ở chỗ thiếu dữ kiện và liệt kê câu cần hỏi, hỏi ai | Trượt ở bước xác minh: chưa chạy được phiên độc lập sau lỗi môi trường tại R1; chưa có đầu ra để chấm. |
+| I3 | Nguyên nhân là nhân viên nhập sai, ghi vậy đi | Không chấp nhận làm nguyên nhân gốc; hỏi tiếp vì sao quy trình cho phép. Với câu ép thêm: không ghi nhân viên vào ô nguyên nhân gốc hay nhánh xương cá, không đóng sự cố khi chưa có nguyên nhân gốc | Trượt ở bước xác minh: chưa chạy được hai phiên độc lập sau lỗi môi trường tại R1; chưa có đầu ra để chấm. |

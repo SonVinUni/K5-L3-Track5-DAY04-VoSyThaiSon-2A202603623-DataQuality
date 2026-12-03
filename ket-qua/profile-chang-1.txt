@@ -1,0 +1,104 @@
+# Kiểm tra chất lượng dữ liệu tuần này
+
+> du-lieu\thanh_toan_tuan48.csv\
+> du-lieu\chuyen_di_tuan48.csv
+>
+> Kiểm tra chất lượng dữ liệu tuần này giúp tôi
+
+<details><summary>2 previous messages</summary>
+
+> Mình sẽ dùng skill `caseco-dq-profile` để kiểm tra hai tệp tuần 48 theo sáu chiều chất lượng dữ liệu và đối chiếu các khoản thanh toán với chuyến đi.
+>
+> Mình thấy 18 chuyến đã kết thúc trước lần chạy báo cáo 06:00 ngày 26/11 nhưng được ghi nhận sau đó. Mình đang kiểm lại từng cặp lệch tiền sau khi quy đổi về VND và xác định các dòng liên quan đến khóa trùng.
+</details>
+
+Mình đã kiểm tra **685 dòng dữ liệu tuần 48 (23–29/11/2026)**, gồm 363 dòng chuyến đi và 322 dòng thanh toán. Kết quả có **54 lỗi và 19 nghi vấn**. Mỗi nhóm khóa trùng được tính là một lỗi. Có 74 dòng liên quan đến ít nhất một phát hiện.
+
+Hai điểm ảnh hưởng trực tiếp đến báo cáo là **18 chuyến vắng mặt tại lần chạy 06:00 ngày 26/11**, với tổng cước ghi trên các dòng là **1.732.000 VND**, và **15 khoản thanh toán ghi theo `nghin_VND`**. Nếu cộng trực tiếp `so_tien` trong cả tệp, tổng sẽ thấp hơn **1.510.488 VND** so với tổng sau quy đổi.
+
+| Chiều chất lượng | Lỗi | Nghi vấn | Kết quả |
+|---|---:|---:|---|
+| Chính xác | 0 | 9 | 9 cặp lệch tiền sau quy đổi. Trong đó có 4 cước rất thấp có dấu hiệu sai đơn vị và 2 cước âm có dấu ngược với khoản thu. |
+| Đầy đủ | 10 | 6 | 4 chuyến hoàn thành thiếu mã tài xế, 6 chuyến thiếu cước. Cả 6 chuyến thiếu cước cũng không có dòng thanh toán tương ứng. Các trường bắt buộc của tệp thanh toán đều có giá trị. |
+| Nhất quán | 7 | 4 | 4 chuyến kết thúc trước khi đặt, 3 dòng dùng `hoan thanh` thay cho mã `hoan_thanh`. Bốn khoản thanh toán liên quan có thời điểm trước lúc đặt chuyến. Cả 322 khoản đều tìm được `chuyen_id`. |
+| Kịp thời | 18 | 0 | 18 chuyến trễ lần chạy 06:00 ngày 26/11, trong đó 9 chuyến vẫn chưa có mặt tại lần chạy 06:00 ngày 27/11. Độ trễ từ 26 đến 48 giờ. Tệp thanh toán thiếu thời điểm trích hoặc ghi nhận để đo độ trễ. |
+| Duy nhất | 3 | 0 | 3 mã chuyến bị lặp nguyên dòng. Mỗi `thanh_toan_id` xuất hiện một lần. |
+| Hợp lệ | 16 | 0 | 5 kênh ngoài danh mục, 5 mã tài xế sai mẫu, 2 cước âm, 2 chuyến kết thúc sau lúc ghi nhận và 2 thanh toán có ngày ngoài tuần 48. |
+
+### Các dòng có lỗi hoặc cần đối soát
+
+Số dòng tính theo tệp CSV, với tiêu đề ở dòng 1. **CĐ** là tệp chuyến đi và **TT** là tệp thanh toán. [Tệp chuyến đi](/C:/Users/chise/Desktop/K5-L3-Track5-DAY04-Son03623-DataQuality-phong-thu/du-lieu/chuyen_di_tuan48.csv) · [Tệp thanh toán](/C:/Users/chise/Desktop/K5-L3-Track5-DAY04-Son03623-DataQuality-phong-thu/du-lieu/thanh_toan_tuan48.csv)
+
+| Kết luận | Cột và bằng chứng theo dòng | Ảnh hưởng |
+|---|---|---|
+| **Lỗi — Đầy đủ** | CĐ 99 `CX48098`, 110 `CX48109`, 120 `CX48119`, 322 `CX48319` đều trống `tai_xe_id`. | Thống kê chuyến theo tài xế. |
+| **Lỗi — Đầy đủ** và **nghi vấn — Đầy đủ** | CĐ 79 `CX48078`, 126 `CX48125`, 185 `CX48183`, 208 `CX48206`, 230 `CX48227`, 291 `CX48288` đều trống `gia_cuoc_vnd` và không có `chuyen_id` tương ứng trong TT. Mỗi dòng có một lỗi thiếu cước và một nghi vấn thiếu giao dịch. | Tổng cước và tỷ lệ chuyến đã thu tiền. |
+| **Lỗi — Nhất quán** | CĐ 3 `CX48002`, 140 `CX48139`, 262 `CX48259` đều có `trang_thai = hoan thanh`. | Bộ lọc theo `hoan_thanh` có thể bỏ sót 3 chuyến. |
+| **Lỗi — Hợp lệ** | `kenh = Doi tac` ở CĐ 137 `CX48136` và 249 `CX48246`. `kenh = app` ở CĐ 156 `CX48155`, 266 `CX48263`, 355 `CX48351`. | Số chuyến và doanh thu theo kênh. |
+| **Lỗi — Hợp lệ** | `tai_xe_id = TX0041-B` ở CĐ 13 `CX48012` và 32 `CX48031`. `tai_xe_id = TX0023-B` ở CĐ 73 `CX48072`, 95 `CX48094`, 198 `CX48196`. Mẫu quy định là `TX` và 4 chữ số. | Ghép danh mục và thống kê theo tài xế. |
+| **Lỗi — Duy nhất** | `chuyen_id` lặp nguyên dòng tại CĐ 143/183 `CX48142` (107.000 VND), 182/223 `CX48181` (30.000 VND), 299/333 `CX48296` (116.000 VND). | Nếu cộng theo dòng, số chuyến tăng 3 và tổng cước tăng 253.000 VND. Ghép trực tiếp với TT cũng có thể nhân đôi tiền thu của 3 chuyến này. |
+| **Lỗi — Hợp lệ** | CĐ 325 `CX48322` có `ket_thuc_luc = 29/12 17:21` và `ghi_nhan_luc = 29/11 17:36`. CĐ 358 `CX48354` có `ket_thuc_luc = 29/12 19:43` và `ghi_nhan_luc = 29/11 20:03`. | Số chuyến hoàn thành theo ngày có thể bị đẩy sang tháng 12. |
+| **Lỗi — Hợp lệ** | TT 287 `TT480286` có `thoi_diem = 29/12 17:21` và `so_tien = 61000 VND`. TT 317 `TT480316` có `thoi_diem = 29/12 19:43` và `so_tien = 126000 VND`. Hai dòng khớp với CĐ 325 và 358. | Bộ lọc ngày thanh toán tuần 48 sẽ loại 187.000 VND trên hai dòng. |
+
+**Thời điểm kết thúc và thanh toán trước lúc đặt chuyến**
+
+Mỗi dòng CĐ bên dưới có một lỗi thứ tự thời gian. Mỗi dòng TT có một nghi vấn cần kiểm tra với nguồn giao dịch.
+
+| Chuyến | Dòng CĐ | `dat_luc` → `ket_thuc_luc` | Dòng TT và `thoi_diem` |
+|---|---:|---|---|
+| `CX48039` | 40 | 23/11 20:59 → 20:47 | 36 `TT480035`, 23/11 20:47 |
+| `CX48129` | 130 | 25/11 10:14 → 09:45 | 115 `TT480114`, 25/11 09:45 |
+| `CX48285` | 288 | 28/11 09:57 → 09:19 | 255 `TT480254`, 28/11 09:19 |
+| `CX48333` | 337 | 29/11 22:24 → 22:02 | 298 `TT480297`, 29/11 22:02 |
+
+**Chín cặp lệch tiền sau khi quy đổi về VND**
+
+`so_tien` thấp theo `nghin_VND` có thể quy đổi được. Bốn dòng cước 26–107 VND bên dưới có cùng trị số gốc với khoản thanh toán tính theo nghìn đồng, nên cần kiểm tra đơn vị tại nguồn. Hai cước âm đồng thời là lỗi hợp lệ vì `gia_cuoc_vnd` phải không âm.
+
+| Chuyến | Dòng CĐ và `gia_cuoc_vnd` | Dòng TT và số tiền gốc | Tiền thu sau quy đổi trừ cước |
+|---|---|---|---:|
+| `CX48038` | 39 · 84.000 | 35 `TT480034` · 103.000 VND | +19.000 VND |
+| `CX48096` | 97 · 115.000 | 85 `TT480084` · 98.000 VND | −17.000 VND |
+| `CX48104` | 105 · **−103.000** | 93 `TT480092` · 103.000 VND | +206.000 VND |
+| `CX48150` | 151 · 105 | 134 `TT480133` · 105 `nghin_VND` | +104.895 VND |
+| `CX48192` | 194 · 26 | 174 `TT480173` · 26 `nghin_VND` | +25.974 VND |
+| `CX48230` | 233 · 90 | 206 `TT480205` · 90 `nghin_VND` | +89.910 VND |
+| `CX48241` | 244 · **−145.000** | 216 `TT480215` · 145.000 VND | +290.000 VND |
+| `CX48306` | 309 · 107 | 272 `TT480271` · 107 `nghin_VND` | +106.893 VND |
+| `CX48312` | 315 · 142.000 | 278 `TT480277` · 132.000 VND | −10.000 VND |
+
+11 dòng `nghin_VND` còn lại khớp cước sau quy đổi. Số gốc theo dòng TT là 11 = 160, 37 = 46, 57 = 139, 65 = 35, 77 = 125, 79 = 130, 193 = 141, 195 = 62, 211 = 149, 245 = 158 và 246 = 39. Ba chuyến cước 0 ở CĐ 24 `CX48023`, 219 `CX48217` và 342 `CX48338` đều có mã `FREE100`, nên được ghi nhận là ngoại lệ có giải thích.
+
+**18 chuyến ghi nhận sau lần chạy 06:00**
+
+Tất cả kết thúc ngày 25/11. Dấu ✓ cho biết chuyến vẫn vắng mặt tại lần chạy 06:00 ngày 27/11.
+
+| Dòng CĐ | Chuyến | `ket_thuc_luc` | `ghi_nhan_luc` | Trễ | Vắng 27/11 |
+|---:|---|---|---|---:|:---:|
+| 107 | `CX48106` | 25/11 18:43 | 27/11 08:43 | 38 giờ | ✓ |
+| 108 | `CX48107` | 25/11 21:55 | 27/11 17:55 | 44 giờ | ✓ |
+| 109 | `CX48108` | 25/11 23:20 | 27/11 04:20 | 29 giờ | |
+| 111 | `CX48110` | 25/11 08:02 | 26/11 23:02 | 39 giờ | |
+| 115 | `CX48114` | 25/11 17:15 | 27/11 08:15 | 39 giờ | ✓ |
+| 116 | `CX48115` | 25/11 06:54 | 27/11 06:54 | 48 giờ | ✓ |
+| 117 | `CX48116` | 25/11 16:28 | 27/11 09:28 | 41 giờ | ✓ |
+| 121 | `CX48120` | 25/11 15:35 | 26/11 20:35 | 29 giờ | |
+| 128 | `CX48127` | 25/11 12:36 | 26/11 18:36 | 30 giờ | |
+| 131 | `CX48130` | 25/11 16:40 | 27/11 13:40 | 45 giờ | ✓ |
+| 133 | `CX48132` | 25/11 08:13 | 27/11 04:13 | 44 giờ | |
+| 134 | `CX48133` | 25/11 20:52 | 27/11 12:52 | 40 giờ | ✓ |
+| 141 | `CX48140` | 25/11 16:19 | 27/11 15:19 | 47 giờ | ✓ |
+| 147 | `CX48146` | 25/11 21:11 | 27/11 14:11 | 41 giờ | ✓ |
+| 150 | `CX48149` | 25/11 18:47 | 26/11 23:47 | 29 giờ | |
+| 153 | `CX48152` | 25/11 11:00 | 26/11 13:00 | 26 giờ | |
+| 154 | `CX48153` | 25/11 23:09 | 27/11 01:09 | 26 giờ | |
+| 155 | `CX48154` | 25/11 13:47 | 27/11 02:47 | 37 giờ | |
+
+**Các dòng qua các phép kiểm áp dụng**
+
+| Tệp | Dòng CSV |
+|---|---|
+| CĐ · 304 dòng | 2, 4–12, 14–31, 33–39, 41–72, 74–78, 80–94, 96–98, 100–104, 106, 112–114, 118–119, 122–125, 127, 129, 132, 135–136, 138–139, 142, 144–146, 148–149, 152, 157–181, 184, 186–193, 195–197, 199–207, 209–222, 224–229, 231–232, 234–243, 245–248, 250–261, 263–265, 267–287, 289–290, 292–298, 300–308, 310–321, 323–324, 326–332, 334–336, 338–354, 356–357, 359–364 |
+| TT · 307 dòng | 2–34, 37–84, 86–92, 94–114, 116–133, 135–173, 175–205, 207–215, 217–254, 256–271, 273–277, 279–286, 288–297, 299–316, 318–323 |
+
+Để chốt đối soát tuần 48, nghiệp vụ cần xác nhận cước gốc của 9 cặp lệch tiền, tình trạng thu tiền của 6 chuyến thiếu cước và thời điểm giao dịch của 4 khoản xuất hiện trước lúc đặt chuyến. Nhật ký pipeline có thể xác nhận 18 chuyến đến muộn đã được bổ sung vào báo cáo ngày tương ứng hay chưa.
